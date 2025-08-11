@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria La Fornalha</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://img.lovepik.com/bg/20231224/Delicious-Red-Tomato-Pizza-Popping-on-a-Sleek-Black-Background_2486444_wh300.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #f1f1f1;
+            padding-bottom: 40px;
+            animation: fadeInBody 1s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInBody {
+            to {
+                opacity: 1;
+            }
+        }
+
+        nav {
+            background-color: rgba(33, 33, 33, 0.9);
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: #ff5252;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        .banner {
+            width: 100%;
+            height: 100vh;
+            background: url('src/home.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            padding-left: 60px;
+            color: white;
+            position: relative;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .banner-conteudo {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .banner-conteudo h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .banner-conteudo p {
+            font-size: 20px;
+        }
+
+        section {
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            animation: slideUp 0.7s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+            color: #f1f1f1;
+        }
+
+        section:hover {
+            transform: scale(1.01);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #ff4c4c;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        h2 {
+            color: #ffffff;
+            margin-top: 15px;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #ffffffde;
+        }
+
+        .cardapio-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .cardapio-item div {
+            flex: 1;
+        }
+
+        .cardapio-item img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            margin-left: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .cardapio-item img:hover {
+            transform: scale(1.05);
+        }
+
+        .cardapio-item p:last-child {
+            font-weight: bold;
+            color: #ff5252;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #1c1c1c;
+            color: #bbb;
+            margin-top: 20px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            .cardapio-item {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cardapio-item img {
+                margin-top: 10px;
+                margin-left: 0;
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#Cardapio">🍕 Cardápio</a>
+        <a href="#Bebidas">🥤 Bebidas</a>
+        <a href="#Sobre">🏠 Sobre nós</a>
+        <a href="#Horario">🕒 Horário</a>
+        <a href="#Contato">📞 Contato</a>
+    </nav>
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="banner-conteudo">
+            <h1>Bem-vindo à Pizzaria La Fornalha</h1>
+            <p>As melhores pizzas artesanais feitas com ingredientes frescos e muito sabor!</p>
+        </div>
+    </div>
+    <section id="Cardapio">
+        <h1>🍕 Cardápio</h1>
+        <div class="cardapio-item">
+            <div>
+                <h2>Mussarela</h2>
+                <p>Mussarela, Orégano e Azeitona</p>
+                <p>R$ 24,90</p>
+            </div>
+            <img src="https://obrima.com.br/wp-content/uploads/2023/12/pizza-de-mussarela-O-Brima.webp"
+                alt="Pizza Mussarela" class="pizza-imagem">
+        </div>
+
+        <div class="cardapio-item">
+            <div>
+                <h2>Marguerita</h2>
+                <p>Mussarela e Tomate</p>
+                <p>R$ 24,90</p>
+            </div>
+            <img src="https://www.cardapio.donnagulla.com.br/wp-content/uploads/2023/02/marguerita.png"
+                alt="Pizza Marguerita" class="pizza-imagem">
+        </div>
+
+        <div class="cardapio-item">
+            <div>
+                <h2>Calabresa</h2>
+                <p>Mussarela, Calabresa, Cebola e Tomate</p>
+                <p>R$ 24,90</p>
+            </div>
+            <img src="https://www.cardapio.donnagulla.com.br/wp-content/uploads/2023/02/calabresa.png"
+                alt="Pizza Calabresa" class="pizza-imagem">
+        </div>
+
+        <div class="cardapio-item">
+            <div>
+                <h2>Presunto</h2>
+                <p>Mussarela, Presunto, Cebola e Tomate</p>
+                <p>R$ 24,90</p>
+            </div>
+            <img src="https://www.cardapio.donnagulla.com.br/wp-content/uploads/2023/02/mista.png" alt="Pizza Presunto"
+                class="pizza-imagem">
+        </div>
+
+        <div class="cardapio-item">
+            <div>
+                <h2>Frango</h2>
+                <p>Mussarela e Frango</p>
+                <p>R$ 29,90</p>
+            </div>
+            <img src="https://painel.incrivel.com/wp-content/uploads/2024/10/pizza_frango.png" alt="Pizza Frango"
+                class="pizza-imagem">
+        </div>
+
+        <div class="cardapio-item">
+            <div>
+                <h2>Frango com Catupiry</h2>
+                <p>Mussarela, Frango, Catupiry e Tomate</p>
+                <p>R$ 29,90</p>
+            </div>
+            <img src="https://io.convertiez.com.br/m/trimais/shop/products/images/12799/medium/pizza-frango-c-catupiry-s-borda-unidade_10887.png"
+                alt="Pizza Frango com Catupiry" class="pizza-imagem">
+        </div>
+
+        <div class="cardapio-item">
+            <div>
+                <h2>Frango com Cheddar</h2>
+                <p>Mussarela, Frango, Cheddar e Tomate</p>
+                <p>R$ 29,90</p>
+            </div>
+            <img src="https://rickesdigital.com/wp-content/uploads/2023/10/Pizza-de-frango-com-cheddar.png"
+                alt="Pizza Frango com Cheddar" class="pizza-imagem">
+        </div>
+
+        <div class="cardapio-item">
+            <div>
+                <h2>Salame</h2>
+                <p>Mussarela, Salame e Cebola</p>
+                <p>R$ 29,90</p>
+            </div>
+            <img src="https://pizzaparma.com.br/image/cache/catalog/produtos/salame-350x350.png" alt="Pizza Salame"
+                class="pizza-imagem">
+        </div>
+
+        <div class="cardapio-item">
+            <div>
+                <h2>Banana</h2>
+                <p>Mussarela, Creme de leite, Banana e Canela</p>
+                <p>R$ 29,90</p>
+            </div>
+            <img src="https://www.cardapio.donnagulla.com.br/wp-content/uploads/2023/02/0c531715529e2ac6f29d583e721edbd4_pizza-leite-moca-banana-receitas-nestle-removebg-preview.png"
+                alt="Pizza Banana" class="pizza-imagem">
+        </div>
+
+        <div class="cardapio-item">
+            <div>
+                <h2>Portuguesa</h2>
+                <p>Mussarela, Presunto, Ervilha, Palmito, Calabresa, Cebola, Ovo, Bacon e Tomate</p>
+                <p>R$ 29,90</p>
+            </div>
+            <img src="https://superpizzapan.com.br/wp-content/uploads/2024/04/portuguesa.png" alt="Pizza Portuguesa"
+                class="pizza-imagem">
+        </div>
+    </section>
+
+    <section id="Bebidas">
+        <h1>🥤 Bebidas</h1>
+        <div>
+            <h2>Refrigerantes Latas</h2>
+            <p>Coca-cola, Pepsi, Guaraná, Sprite, Coca-cola Zero, Fanta Uva, Fanta Laranja.</p>
+            <p>R$ 6,00</p>
+        </div>
+        <div>
+            <h2>Refrigerantes 600ml</h2>
+            <p>Coca-cola, Pepsi, Guaraná, Sprite, Coca-cola Zero, Fanta Uva, Fanta Laranja.</p>
+            <p>R$ 12,00</p>
+        </div>
+        <div>
+            <h2>Água Mineral</h2>
+            <p>Água Mineral 500ml</p>
+            <p>R$ 3,50</p>
+        </div>
+    </section>
+
+    <section id="Sobre">
+        <h1>🏠 Sobre nós</h1>
+        <p>Somos uma pizzaria especializada em pizzas artesanais, utilizando ingredientes frescos e selecionados para
+            garantir o melhor sabor. Nossa missão é oferecer uma experiência única a cada cliente, com um atendimento
+            acolhedor e pizzas feitas com muito carinho.</p>
+    </section>
+
+    <section id="Horario">
+        <h1>🕒 Horário de Atendimento</h1>
+        <ul>
+            <li>Domingo a Quinta: 18h00 às 23h00</li>
+            <li>Sexta e Sábado: 18h00 às 00h00</li>
+        </ul>
+    </section>
+
+    <section id="Contato">
+        <h1>📞 Contato</h1>
+        <p>Endereço: Rua das Pizzas, 123 - Bairro dos Sabores</p>
+        <p>Telefone: (11) 1234-5678</p>
+        <p>Email: contato@pizzarialafornalha.com.br</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Pizzaria La Fornalha. Todos os direitos reservados.</p>
+    </footer>
+    
+</body>
+
+</html>
